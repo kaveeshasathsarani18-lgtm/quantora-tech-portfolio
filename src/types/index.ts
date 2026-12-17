@@ -1,4 +1,4 @@
-export interface NavItem {
+﻿export interface NavItem {
   label: string
   href: string
 }
@@ -18,6 +18,7 @@ export interface SiteConfig {
   email: string
   location: string
   availability: string
+  url: string
   socials: SocialLink[]
   nav: NavItem[]
 }
@@ -39,6 +40,35 @@ export interface ExperienceItem {
 
 export type ProjectStatus = 'In Development' | 'Completed' | 'Concept'
 
+
+export interface ProjectTimelineItem {
+  title: string
+  description: string
+  status: 'Completed' | 'In Progress' | 'Planned'
+  date?: string
+}
+
+export interface ProjectDetail {
+  slug: string
+  overview: string
+  problem: string
+  objectives: string[]
+  architecture?: string
+  developmentTimeline: ProjectTimelineItem[]
+  challenges: string[]
+  outcomes: string[]
+}
+
+
+export interface Service {
+  title: string
+  description: string
+  icon: 'pipeline' | 'analysis' | 'warehouse' | 'automation' | 'software' | 'web' | 'mobile'
+}
+
+
+
+
 export interface ProjectLinks {
   github?: string
   demo?: string
@@ -55,10 +85,4 @@ export interface Project {
   image?: string
   links: ProjectLinks
   featured?: boolean
-}
-
-export interface Service {
-  title: string
-  description: string
-  icon: 'pipeline' | 'analysis' | 'warehouse' | 'automation' | 'software'
 }

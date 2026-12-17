@@ -1,32 +1,39 @@
+﻿
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        base: {
-          950: '#0B0D12',
-          900: '#0F1117',
-          800: '#161922',
-          700: '#1E2230',
-          600: '#2A3042',
-        },
         brand: {
-          purple: '#8B5CF6',
-          purpleLight: '#A78BFA',
-          blue: '#3B82F6',
-          blueLight: '#60A5FA',
+          navy: '#111016',
+          ink: '#211C29',
+          blue: '#7042A0',
+          blueSoft: '#8961B5',
+          violet: '#8956B8',
+          violetSoft: '#A47BCB',
+          surface: '#211D27',
+          line: '#39313F',
         },
+        page: 'rgb(var(--page) / <alpha-value>)',
+        'page-muted': 'rgb(var(--page-muted) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        'ink-muted': 'rgb(var(--ink-muted) / <alpha-value>)',
+        'ink-faint': 'rgb(var(--ink-faint) / <alpha-value>)',
+        line: 'rgb(var(--line) / <alpha-value>)',
+        card: 'rgb(var(--card) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'Segoe UI', 'sans-serif'],
         display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        glow: '0 0 0 1px rgba(139,92,246,0.25), 0 8px 30px rgba(59,130,246,0.12)',
+        soft: '0 2px 8px rgba(0, 0, 0, 0.16), 0 10px 30px rgba(0, 0, 0, 0.20)',
+        card: '0 4px 16px rgba(0, 0, 0, 0.20), 0 14px 36px rgba(0, 0, 0, 0.24)',
       },
       backgroundImage: {
-        'brand-gradient': 'linear-gradient(135deg, #8B5CF6 0%, #3B82F6 100%)',
+        'brand-gradient': 'linear-gradient(135deg, #7042A0 0%, #A47BCB 100%)',
       },
     },
   },

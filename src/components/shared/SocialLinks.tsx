@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react'
+﻿import { Mail } from 'lucide-react'
 import type { SocialLink } from '../../types'
 import { cn } from '../../lib/utils'
 import { GitHubIcon, LinkedInIcon } from './BrandIcons'
@@ -20,14 +20,15 @@ export function SocialLinks({ links, className, size = 20 }: Props) {
     <div className={cn('flex items-center gap-3', className)}>
       {links.map((link) => {
         const Icon = icons[link.icon]
+        const isMail = link.href.startsWith('mailto:')
         return (
           <a
             key={link.label}
             href={link.href}
-            target={link.href.startsWith('mailto:') ? undefined : '_blank'}
-            rel={link.href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+            target={isMail ? undefined : '_blank'}
+            rel={isMail ? undefined : 'noopener noreferrer'}
             aria-label={link.label}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-300 transition hover:border-brand-purple/50 hover:text-white hover:bg-white/10"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-card text-ink-muted transition hover:border-brand-blue/40 hover:text-brand-blue hover:bg-page-muted"
           >
             <Icon size={size} />
           </a>
@@ -36,3 +37,4 @@ export function SocialLinks({ links, className, size = 20 }: Props) {
     </div>
   )
 }
+

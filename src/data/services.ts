@@ -1,4 +1,4 @@
-import type { Service } from '../types'
+﻿import type { Service } from '../types'
 
 export const services: Service[] = [
   {
@@ -24,6 +24,18 @@ export const services: Service[] = [
     description:
       'Build AI-powered automations to reduce manual work and improve efficiency in repetitive, document-heavy processes.',
     icon: 'automation',
+  },
+  {
+    title: 'Web Development',
+    description:
+      'Build clean, responsive websites and web applications tailored to real business and product needs.',
+    icon: 'web',
+  },
+  {
+    title: 'Mobile App Development',
+    description:
+      'Develop practical mobile application solutions designed around clear goals and usable experiences.',
+    icon: 'mobile',
   },
   {
     title: 'Custom Software & Data Apps',

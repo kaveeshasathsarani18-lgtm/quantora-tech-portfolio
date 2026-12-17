@@ -1,3 +1,4 @@
+﻿
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,6 +6,33 @@
 @layer base {
   :root {
     color-scheme: dark;
+
+    /* Ash black background */
+    --page: 15 14 19;
+    --page-muted: 22 20 28;
+
+    /* Text */
+    --ink: 245 243 248;
+    --ink-muted: 195 190 204;
+    --ink-faint: 145 139 156;
+
+    /* Borders and cards */
+    --line: 57 47 70;
+    --card: 26 23 33;
+  }
+
+  :root.light {
+    color-scheme: light;
+
+    --page: 248 247 250;
+    --page-muted: 240 237 245;
+
+    --ink: 28 24 35;
+    --ink-muted: 83 77 96;
+    --ink-faint: 125 118 138;
+
+    --line: 224 218 232;
+    --card: 255 255 255;
   }
 
   html {
@@ -12,21 +40,22 @@
   }
 
   body {
-    @apply bg-base-900 text-slate-200 font-sans antialiased;
+    @apply bg-page text-ink-muted font-sans antialiased;
     margin: 0;
     min-width: 320px;
     overflow-x: hidden;
   }
 
   ::selection {
-    @apply bg-brand-purple/30 text-white;
+    @apply bg-brand-violet/25 text-ink;
   }
 
   a {
     @apply text-inherit no-underline;
   }
 
-  img, svg {
+  img,
+  svg {
     display: block;
   }
 }
@@ -37,7 +66,43 @@
   }
 
   .section-pad {
-    @apply py-20 md:py-28;
+    @apply py-16 md:py-24;
+  }
+
+  .page-top {
+    @apply pt-24 sm:pt-28 pb-10 sm:pb-14;
+  }
+
+  .page-section {
+    @apply px-4 sm:px-6 lg:px-8 pb-14 sm:pb-20;
+  }
+
+  .page-kicker {
+    @apply mb-4 inline-flex items-center gap-2 rounded-full border border-brand-violet/20 bg-brand-violet/10 px-4 py-2 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.2em] text-brand-violet;
+  }
+
+  .page-title {
+    @apply font-display text-[2.25rem] sm:text-[2.625rem] lg:text-[2.875rem] font-bold tracking-tight text-ink leading-[1.1];
+  }
+
+  .page-subtitle {
+    @apply mt-4 max-w-2xl text-[15px] sm:text-base leading-7 text-ink-muted;
+  }
+
+  .page-divider {
+    @apply mt-6 h-1 w-16 rounded-full bg-brand-gradient;
+  }
+
+  .section-title {
+    @apply font-display text-[1.625rem] sm:text-[1.75rem] font-bold tracking-tight text-ink;
+  }
+
+  .card-title {
+    @apply text-lg font-semibold tracking-tight text-ink;
+  }
+
+  .card-body {
+    @apply text-[15px] leading-7 text-ink-muted;
   }
 
   .gradient-text {
@@ -45,7 +110,11 @@
   }
 
   .surface {
-    @apply bg-base-800/70 border border-white/10 backdrop-blur-sm;
+    @apply bg-card/80 border border-line shadow-soft backdrop-blur-sm;
+  }
+
+  .surface-muted {
+    @apply bg-page-muted border border-line;
   }
 }
 
@@ -53,7 +122,10 @@
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

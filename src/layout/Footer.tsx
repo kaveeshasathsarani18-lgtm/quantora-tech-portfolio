@@ -1,21 +1,24 @@
+﻿import { Link } from 'react-router-dom'
 import { Container } from '../components/ui/Container'
 import { SocialLinks } from '../components/shared/SocialLinks'
 import { siteConfig } from '../data/site'
 
+const year = new Date().getFullYear()
+
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-base-950/60">
+    <footer className="border-t border-line bg-page-muted">
       <Container className="py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <p className="font-display text-lg font-bold text-white">{siteConfig.brand}</p>
-          <p className="mt-1 text-sm text-slate-400">{siteConfig.tagline}</p>
-          <p className="mt-4 text-xs text-slate-500">
-            © {new Date().getFullYear()} {siteConfig.brand}. Built by {siteConfig.name}.
+          <Link to="/" className="font-display text-lg font-bold text-ink">{siteConfig.brand}</Link>
+          <p className="mt-1 text-sm text-ink-muted">{siteConfig.tagline}</p>
+          <p className="mt-4 text-xs text-ink-faint">
+            © {year} {siteConfig.brand}. Built by {siteConfig.name}.
           </p>
         </div>
         <div className="flex flex-col items-start md:items-end gap-4">
           <SocialLinks links={siteConfig.socials} />
-          <a href={`mailto:${siteConfig.email}`} className="text-sm text-slate-400 hover:text-white transition">
+          <a href={`mailto:${siteConfig.email}`} className="text-sm text-ink-muted hover:text-brand-blue transition">
             {siteConfig.email}
           </a>
         </div>
@@ -23,3 +26,4 @@ export function Footer() {
     </footer>
   )
 }
+
